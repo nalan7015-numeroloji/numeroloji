@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Numeroloji">
+    <meta name="theme-color" content="#6B46C1">
+    <title>Numeroloji Hesaplayıcı</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔮 Numeroloji</h1>
+            <p class="subtitle">Kişisel Analiz Hesaplayıcı</p>
+        </header>
+
+        <main>
+            <section class="input-section">
+                <div class="input-group">
+                    <label for="fullName">Ad Soyad</label>
+                    <input type="text" id="fullName" placeholder="NALAN ÖZMEN" autocomplete="off" autocapitalize="characters">
+                </div>
+                
+                <div class="input-group">
+                    <label>Doğum Tarihi</label>
+                    <div class="date-inputs">
+                        <input type="number" id="day" placeholder="GG" min="1" max="31" inputmode="numeric">
+                        <input type="number" id="month" placeholder="AA" min="1" max="12" inputmode="numeric">
+                        <input type="number" id="year" placeholder="YYYY" min="1900" max="2100" inputmode="numeric">
+                    </div>
+                </div>
+                
+                <button id="calculateBtn" class="calculate-btn">Hesapla</button>
+            </section>
+
+            <section id="results" class="results-section hidden">
+                <!-- İsim Analizi -->
+                <div class="result-card">
+                    <h2>📝 İsim Analizi</h2>
+                    <div class="result-grid">
+                        <div class="result-item">
+                            <span class="label">1. İsim</span>
+                            <span class="value" id="firstName"></span>
+                            <span class="number" id="firstNameNum"></span>
+                        </div>
+                        <div class="result-item">
+                            <span class="label">2. İsim (Soyisim)</span>
+                            <span class="value" id="lastName"></span>
+                            <span class="number" id="lastNameNum"></span>
+                        </div>
+                        <div class="result-item highlight">
+                            <span class="label">Ad Soyad Toplamı</span>
+                            <span class="value" id="totalNameSum"></span>
+                            <span class="number" id="totalNameReduced"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sesli/Sessiz Harfler -->
+                <div class="result-card">
+                    <h2>🔤 Harf Analizi</h2>
+                    <div class="result-grid">
+                        <div class="result-item">
+                            <span class="label">Sesli Harfler</span>
+                            <span class="value" id="vowels"></span>
+                            <span class="number" id="vowelsNum"></span>
+                        </div>
+                        <div class="result-item">
+                            <span class="label">Sessiz Harfler</span>
+                            <span class="value" id="consonants"></span>
+                            <span class="number" id="consonantsNum"></span>
+                        </div>
+                        <div class="result-item">
+                            <span class="label">Madde Sayısı</span>
+                            <span class="detail" id="maddeDetail"></span>
+                            <span class="number" id="maddeNum"></span>
+                        </div>
+                        <div class="result-item">
+                            <span class="label">Mana Sayısı</span>
+                            <span class="detail" id="manaDetail"></span>
+                            <span class="number" id="manaNum"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Doğum Tarihi -->
+                <div class="result-card">
+                    <h2>📅 Doğum Tarihi Analizi</h2>
+                    <div class="result-grid">
+                        <div class="result-item">
+                            <span class="label">Doğum Tarihi</span>
+                            <span class="value" id="birthDate"></span>
+                            <span class="number" id="birthDateSum"></span>
+                        </div>
+                        <div class="result-item highlight">
+                            <span class="label">Karakter Sayısı</span>
+                            <span class="number big" id="characterNum"></span>
+                        </div>
+                    </div>
+                    <div class="description" id="characterDesc"></div>
+                </div>
+
+                <!-- Ruhun Olgunluk Sayısı -->
+                <div class="result-card">
+                    <h2>✨ Ruhun Olgunluk Sayısı</h2>
+                    <div class="result-grid">
+                        <div class="result-item highlight">
+                            <span class="label">İsim + Doğum Toplamı</span>
+                            <span class="number big" id="soulNum"></span>
+                        </div>
+                    </div>
+                    <div class="description" id="soulDesc"></div>
+                </div>
+
+                <!-- Erk Hayvanı -->
+                <div class="result-card">
+                    <h2>🦁 Erk Hayvanları</h2>
+                    <div class="result-grid">
+                        <div class="result-item">
+                            <span class="label">Erk Hayvanı</span>
+                            <span class="value" id="erkAnimal"></span>
+                            <span class="number" id="erkNum"></span>
+                        </div>
+                        <div class="result-item">
+                            <span class="label">Hedef Hayvanı</span>
+                            <span class="value" id="targetAnimal"></span>
+                            <span class="number" id="targetNum"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Uyum -->
+                <div class="result-card">
+                    <h2>⚖️ Ruh / Beden Uyumu</h2>
+                    <div class="result-grid">
+                        <div class="result-item">
+                            <span class="label">Ruh (İsim)</span>
+                            <span class="number" id="soulCompat"></span>
+                        </div>
+                        <div class="result-item">
+                            <span class="label">Beden (Doğum)</span>
+                            <span class="number" id="bodyCompat"></span>
+                        </div>
+                        <div class="result-item highlight">
+                            <span class="label">Uyum Durumu</span>
+                            <span class="value" id="compatStatus"></span>
+                        </div>
+                    </div>
+                    <div class="description" id="compatDesc"></div>
+                </div>
+
+                <!-- Zirve Yılları -->
+                <div class="result-card">
+                    <h2>🏔️ Zirve Yılları</h2>
+                    <div class="peaks-grid" id="peaksGrid"></div>
+                </div>
+
+                <!-- Dönüşüm Yılı -->
+                <div class="result-card">
+                    <h2>🔄 Bu Yılın Enerjisi</h2>
+                    <div class="result-grid">
+                        <div class="result-item highlight">
+                            <span class="label">2026 Yılı Döngüsü</span>
+                            <span class="number big" id="currentYearNum"></span>
+                        </div>
+                    </div>
+                    <div class="description" id="currentYearDesc"></div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Numeroloji Hesaplayıcı © 2026</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
